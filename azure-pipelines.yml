@@ -1,0 +1,22 @@
+## Trigger
+
+trigger:
+  - main
+  - feature/*
+
+## Agent Pool
+
+pool:
+  name: mademitech
+
+## Stages/Jobs/Tasks
+
+jobs:
+  - job: BiomeLint
+    displayName: Biome Lint Scan
+    continueOnError: true
+    steps:
+    - task: Bash@3
+      inputs:
+        targetType: 'inline'
+        script: 'sudo curl https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.3.8/biome-linux-x64 -O /usr/local/bin/biome && sudo chmod +x /usr/local/bin/biome && biome lint ./src'
