@@ -24,6 +24,7 @@ jobs:
           sudo chmod +x /usr/local/bin/biome
     
   - job: BiomeScan
+    dependsOn: BiomeLintSettingUP
     displayName: Biome Scan
     steps:
       - task: Bash@3
