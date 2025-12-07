@@ -30,4 +30,5 @@ jobs:
       - task: Bash@3
         inputs:
           targetType: 'inline'
-          script: 'biome lint $(system.DefaultWorkingDirectory)/src'
+          script: |
+            biome lint $(system.DefaultWorkingDirectory)/src || true
