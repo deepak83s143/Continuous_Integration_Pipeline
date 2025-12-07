@@ -32,4 +32,4 @@ jobs:
           targetType: 'inline'
           script: |
             biome lint $(system.DefaultWorkingDirectory)/src
-            echo "##echo[task.complete result=SucceededWithIssues;]Biome lint completed with warnings"
+            echo "##vso[task.complete result=SucceededWithIssues;]Biome lint completed with warnings"
