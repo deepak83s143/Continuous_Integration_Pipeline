@@ -31,4 +31,4 @@ jobs:
         inputs:
           targetType: 'inline'
           script: |
-            biome lint $(system.DefaultWorkingDirectory)/src ; true
+            biome lint $(system.DefaultWorkingDirectory)/src
