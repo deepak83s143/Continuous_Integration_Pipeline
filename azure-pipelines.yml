@@ -43,4 +43,5 @@ jobs:
         script: |
           wget https://github.com/eslint/eslint/archive/refs/tags/v9.39.1.tar.gz  - O $(system.DefaultWorkingDirectory)/v9.39.1.tar.gz
           tar xf  $(system.DefaultWorkingDirectory)/v9.39.1.tar.gz
-          cd $(system.DefaultWorkingDirectory)/v9.39.1
+          cd $(system.DefaultWorkingDirectory)/eslint-9.39.1
+          npm install
