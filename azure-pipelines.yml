@@ -33,3 +33,14 @@ jobs:
           script: |
             biome lint $(system.DefaultWorkingDirectory)/src
             echo "##vso[task.complete result=SucceededWithIssues;]Biome lint completed with warnings"
+  - job: SettingUpESLint
+    displayName: Setting Up ESLint
+    dependsOn: BiomeScan
+    steps:
+    - task: Bash@3
+      inputs:
+        targetType: 'inline'
+        script: |
+          wget https://github.com/eslint/eslint/archive/refs/tags/v9.39.1.tar.gz  - O $(system.DefaultWorkingDirectory)/v9.39.1.tar.gz
+          tar xf  $(system.DefaultWorkingDirectory)/v9.39.1.tar.gz
+          cd $(system.DefaultWorkingDirectory)/v9.39.1
