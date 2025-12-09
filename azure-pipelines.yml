@@ -97,3 +97,28 @@ stages:
                cd $(System.DefaultWorkingDirectory)
                yamllint --format standard . || true
                echo "##vso[task.complete result=SucceededWithIssues;] YAML lint completed (warnings allowed)"
+  - stage: MarkdownLint
+    dependsOn: YAMlLint
+    jobs:
+      - job: SettingUpMarkdownLint
+        displayName: Setting Up Markdown Lint
+        steps:
+          - task: Bash@3
+            displayName: Installing MDLinter
+            inputs:
+              targetType: inline
+              script: |
+                sudo apt install -y \
+                markdownlint
+      - job: MarkdownLint
+        dependsOn: SettingUpMarkdownLint
+        displayName: Run Markdown Lint
+        steps:
+          - task: Bash@3
+            displayName: Run Markdown Lint
+            inputs:
+              targetType: inline
+              script: |
+                cd $(System.DefaultWorkingDirectory)
+                mdl . || true
+                echo "###vso[task.complete result=SucceededWithIssues] Markdown Lint completed (warnings allowed)"
