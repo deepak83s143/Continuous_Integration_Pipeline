@@ -88,4 +88,4 @@ stages:
               targetType: inline
               script: |
                cd $(System.DefaultWorkingDirectory)
-               yamllint .
+               yamllint --format standard .
