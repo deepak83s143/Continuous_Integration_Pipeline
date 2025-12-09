@@ -1,5 +1,4 @@
 ## Trigger
-
 trigger:
   - main
   - feature/*
@@ -12,11 +11,27 @@ pool:
 ## Stages/Jobs/Tasks
 
 jobs:
-  - job: BiomeLint
-    displayName: Biome Lint Scan
-    continueOnError: true
+  - job: SettingUpESLint
+    displayName: Setting Up ESLint
+    # dependsOn: BiomeScan
     steps:
-    - task: Bash@3
-      inputs:
-        targetType: 'inline'
-        script: 'sudo wget https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.3.8/biome-linux-x64 -O /usr/local/bin/biome && sudo chmod +x /usr/local/bin/biome && biome lint ./src'
+      # - task: Bash@3
+      #   displayName: Installing ESLint
+      #   inputs:
+      #     targetType: 'inline'
+      #     script: |
+      #       wget https://github.com/eslint/eslint/archive/refs/tags/v9.39.1.tar.gz  -O $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
+      #       tar xf  $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
+      #       cd $(System.DefaultWorkingDirectory)/eslint-9.39.1
+      #       npm install eslint @eslint/js
+      - task: Bash@3
+        displayName: ESLint Scanning
+        inputs:
+          targetType: 'inline'
+          script: |
+            cd $(System.DefaultWorkingDirectory)
+            pwd
+            npx eslint . --max-warnings=0
+            echo "EsLint Scanning Done"
+      
+
