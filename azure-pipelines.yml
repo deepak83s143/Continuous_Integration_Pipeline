@@ -152,6 +152,7 @@ stages:
     jobs:
       - deployment: ManualValidation
         displayName: Manual Validation Before Build
+        environment: ManualApproval
         strategy: 
           runOnce:
             deploy:
