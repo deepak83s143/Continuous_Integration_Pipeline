@@ -124,6 +124,7 @@ stages:
   #               echo "###vso[task.complete result=SucceededWithIssues] Markdown Lint completed (warnings allowed)"
   - stage: NodeAndNPMVersion
     # dependsOn: MarkdownLint
+    displayName: Node And NPM Version
     jobs:
       - job: CheckNodeVersion
         displayName: Check Node Version
@@ -159,5 +160,4 @@ stages:
               targetType: inline
               script: |
                 cd $(System.DefaultWorkingDirectory)
-                node run build
-                
+                npm run build
