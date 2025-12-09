@@ -39,5 +39,31 @@ stages:
                 npm install eslint @eslint/js  @babel/eslint-parser eslint-plugin-react --no-progress --silent
                 npx eslint . --max-warnings=0
                 echo "EsLint Scanning Done"
+  - stage: BiomeLint
+    dependsOn: ESLint
+    displayName: BiomeLinter
+    jobs:
+      - job: SettingUPBiomeLint
+        displayName: Setting Up Biome Lint
+        steps:
+          - task: Bash@3
+            displayName: Setting Up Biome Lint
+            inputs:
+              targetType: 'inline'
+              script: |
+                wget https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.3.8/biome-linux-x64 -O /usr/local/bin/biome
+                chmod +x /usr/local/bin/biome
+      - job: BiomeScaning
+        dependsOn: SettingUPBiomeLint
+        displayName: Biome Lint Scaning
+        steps:
+          - task: Bash@3
+            displayName: Biome Lint Scan
+            inputs:
+              targetType: 'inline'
+              script: |
+                cd $(System.DefaultWorkingDirectory)/src
+                biome lint .
+          
         
 
