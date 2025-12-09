@@ -33,6 +33,7 @@ jobs:
           targetType: 'inline'
           script: |
             cd $(System.DefaultWorkingDirectory)
+            npm install eslint @eslint/js
             pwd
             npx eslint . --max-warnings=0
             echo "EsLint Scanning Done"
