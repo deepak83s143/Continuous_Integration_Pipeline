@@ -152,13 +152,13 @@ stages:
     jobs:
       - deployment: ManualValidation
         displayName: Manual Validation Before Build
-        environment: ManualApproval
+        environment: 'ManualApproval'
         strategy: 
           runOnce:
             deploy:
               steps:
                 - task: ManualValidation@1
-                  displayName: Manual Validation
+                  displayName: Waiting for Manual Validation
                   inputs:
                     instructions: 'Please review the build changes and approve/reject.'
                     notifyUsers: 'deepak83s143@gmail.com'
