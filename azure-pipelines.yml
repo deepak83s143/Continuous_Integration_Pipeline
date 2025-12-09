@@ -23,12 +23,10 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                # wget https://github.com/eslint/eslint/archive/refs/tags/v9.39.1.tar.gz  -O $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
-                # tar xf  $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
-                cd $(System.DefaultWorkingDirectory)
-                npm install eslint @eslint/js \
-                @babel/eslint-parser \
-                eslint-plugin-react 
+               cd $(System.DefaultWorkingDirectory)
+               npm install eslint @eslint/js \
+               @babel/eslint-parser \
+               eslint-plugin-react 
       - job: RunESlint
         dependsOn: SettingUpESLint
         displayName: Run ESLint
@@ -38,13 +36,13 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                cd $(System.DefaultWorkingDirectory)
-                npm install eslint @eslint/js \
-                @babel/eslint-parser \
-                eslint-plugin-react \ 
-                --no-progress --silent
-                npx eslint . --max-warnings=0
-                echo "EsLint Scanning Done"
+               cd $(System.DefaultWorkingDirectory)
+               npm install eslint @eslint/js \
+               @babel/eslint-parser \
+               eslint-plugin-react \ 
+               --no-progress --silent
+               npx eslint . --max-warnings=0
+               echo "EsLint Scanning Done"
   - stage: BiomeLint
     dependsOn: ESLint
     displayName: BiomeLinter
@@ -57,9 +55,9 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                sudo wget https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.3.8/biome-linux-x64 \ 
-                -O /usr/local/bin/biome
-                sudo chmod +x /usr/local/bin/biome
+               sudo wget https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.3.8/biome-linux-x64 \ 
+               -O /usr/local/bin/biome
+               sudo chmod +x /usr/local/bin/biome
       - job: BiomeScaning
         dependsOn: SettingUPBiomeLint
         displayName: Biome Lint Scaning
@@ -69,8 +67,8 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                cd $(System.DefaultWorkingDirectory)/src
-                biome lint .
+               cd $(System.DefaultWorkingDirectory)/src
+               biome lint .
   - stage: YAMlLint
     dependsOn: BiomeLint
     displayName: YAML Lint
@@ -83,11 +81,11 @@ stages:
             inputs:
               targetType: inline
               script: |
-                sudo apt install -y yamllint
+               sudo apt install -y yamllint
           - task: Bash@3
             displayName: Run Yaml Lint
             inputs:
               targetType: inline
               script: |
-                cd $(System.DefaultWorkingDirectory)
-                yamllint .
+               cd $(System.DefaultWorkingDirectory)
+               yamllint .
