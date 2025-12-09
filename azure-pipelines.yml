@@ -160,6 +160,5 @@ stages:
               targetType: inline
               script: |
                 cd $(System.DefaultWorkingDirectory)
-                pwd
-                
+                npm install --no-progress --silent
                 npm run build
