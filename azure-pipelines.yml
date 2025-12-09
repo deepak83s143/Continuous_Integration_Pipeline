@@ -152,9 +152,7 @@ stages:
     jobs:
       - deployment: ManualValidation
         displayName: Manual Validation Before Build
-        environment:
-          name: ManualApproval
-          resourceType: VirtualMachine
+        environment: 'manual-dev'
         strategy: 
           runOnce:
             deploy:
