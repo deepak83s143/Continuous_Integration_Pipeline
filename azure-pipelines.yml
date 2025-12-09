@@ -25,7 +25,7 @@ stages:
                 # wget https://github.com/eslint/eslint/archive/refs/tags/v9.39.1.tar.gz  -O $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
                 # tar xf  $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
                 cd $(System.DefaultWorkingDirectory)
-                npm install eslint @eslint/js
+                npm install eslint @eslint/js  @babel/eslint-parser eslint-plugin-react 
       - job: RunESlint
         dependsOn: SettingUpESLint
         displayName: Run ESLint
@@ -36,8 +36,7 @@ stages:
               targetType: 'inline'
               script: |
                 cd $(System.DefaultWorkingDirectory)
-                npm install eslint @eslint/js
-                pwd
+                npm install eslint @eslint/js  @babel/eslint-parser eslint-plugin-react --no-progress --silent --loglevel=error
                 npx eslint . --max-warnings=0
                 echo "EsLint Scanning Done"
         
