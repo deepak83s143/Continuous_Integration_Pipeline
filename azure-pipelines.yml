@@ -12,118 +12,117 @@ pool:
 ## Stages/Jobs/Tasks
 
 stages:
-  # - stage: ESLint
-  #   jobs:
-  #     - job: SettingUpESLint
-  #       displayName: Setting Up ESLint
-  #       # dependsOn: BiomeScan
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: Installing ESLint
-  #           inputs:
-  #             targetType: 'inline'
-  #             script: |
-  #               cd $(System.DefaultWorkingDirectory)
-  #               npm install eslint \
-  #               @eslint/js \
-  #               @babel/eslint-parser \
-  #               eslint-plugin-react 
-  #     - job: RunESlint
-  #       dependsOn: SettingUpESLint
-  #       displayName: Run ESLint
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: ESLint Scanning
-  #           inputs:
-  #             targetType: 'inline'
-  #             script: |
-  #              cd $(System.DefaultWorkingDirectory)
-  #              npm install eslint \
-  #              @eslint/js \
-  #              @babel/eslint-parser \
-  #              eslint-plugin-react \
-  #              --no-progress --silent || true
-  #              npx eslint . --max-warnings=0
-  #              echo "##vso[task.complete result=SucceededWithIssues;] ESLint completed (warnings allowed)"
-  # - stage: BiomeLint
-  #   dependsOn: ESLint
-  #   displayName: BiomeLinter
-  #   jobs:
-  #     - job: SettingUPBiomeLint
-  #       displayName: Setting Up Biome Lint
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: Setting Up Biome Lint
-  #           inputs:
-  #             targetType: 'inline'
-  #             script: |
-  #              sudo wget https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.3.8/biome-linux-x64 \
-  #              -O /usr/local/bin/biome
-  #              sudo chmod +x /usr/local/bin/biome
-  #     - job: BiomeScaning
-  #       dependsOn: SettingUPBiomeLint
-  #       displayName: Biome Lint Scaning
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: Biome Lint Scan
-  #           inputs:
-  #             targetType: 'inline'
-  #             script: |
-  #              cd $(System.DefaultWorkingDirectory)/src
-  #              biome lint . || true
-  #              echo "##vso[task.complete result=SucceededWithIssues;]Biome lint completed with warnings"
-  # - stage: YAMlLint
-  #   dependsOn: BiomeLint
-  #   displayName: YAML Lint
-  #   jobs:
-  #     - job: SettingUpYamlLint
-  #       displayName: Setting Up Yaml Lint
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: Setting Up Yaml Lint
-  #           inputs:
-  #             targetType: inline
-  #             script: |
-  #              sudo apt install -y \
-  #              yamllint
-  #     - job: YAMLLint
-  #       displayName: Yaml Lint
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: Run Yaml Lint
-  #           inputs:
-  #             targetType: inline
-  #             script: |
-  #              cd $(System.DefaultWorkingDirectory)
-  #              yamllint --format standard . || true
-  #              echo "##vso[task.complete result=SucceededWithIssues;] YAML lint completed (warnings allowed)"
-  # - stage: MarkdownLint
-  #   dependsOn: YAMlLint
-  #   jobs:
-  #     - job: SettingUpMarkdownLint
-  #       displayName: Setting Up Markdown Lint
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: Installing MDLinter
-  #           inputs:
-  #             targetType: inline
-  #             script: |
-  #               sudo apt install -y \
-  #               markdownlint
-  #     - job: MarkdownLint
-  #       dependsOn: SettingUpMarkdownLint
-  #       displayName: Run Markdown Lint
-  #       steps:
-  #         - task: Bash@3
-  #           displayName: Run Markdown Lint
-  #           inputs:
-  #             targetType: inline
-  #             script: |
-  #               cd $(System.DefaultWorkingDirectory)
-  #               mdl . || true
-  #               echo "###vso[task.complete result=SucceededWithIssues] Markdown Lint completed (warnings allowed)"
+  - stage: ESLint
+    jobs:
+      - job: SettingUpESLint
+        displayName: Setting Up ESLint
+        steps:
+          - task: Bash@3
+            displayName: Installing ESLint
+            inputs:
+              targetType: 'inline'
+              script: |
+                cd $(System.DefaultWorkingDirectory)
+                npm install eslint \
+                @eslint/js \
+                @babel/eslint-parser \
+                eslint-plugin-react 
+      - job: RunESlint
+        dependsOn: SettingUpESLint
+        displayName: Run ESLint
+        steps:
+          - task: Bash@3
+            displayName: ESLint Scanning
+            inputs:
+              targetType: 'inline'
+              script: |
+               cd $(System.DefaultWorkingDirectory)
+               npm install eslint \
+               @eslint/js \
+               @babel/eslint-parser \
+               eslint-plugin-react \
+               --no-progress --silent || true
+               npx eslint . --max-warnings=0
+               echo "##vso[task.complete result=SucceededWithIssues;] ESLint completed (warnings allowed)"
+  - stage: BiomeLint
+    dependsOn: ESLint
+    displayName: BiomeLinter
+    jobs:
+      - job: SettingUPBiomeLint
+        displayName: Setting Up Biome Lint
+        steps:
+          - task: Bash@3
+            displayName: Setting Up Biome Lint
+            inputs:
+              targetType: 'inline'
+              script: |
+               sudo wget https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%402.3.8/biome-linux-x64 \
+               -O /usr/local/bin/biome
+               sudo chmod +x /usr/local/bin/biome
+      - job: BiomeScaning
+        dependsOn: SettingUPBiomeLint
+        displayName: Biome Lint Scaning
+        steps:
+          - task: Bash@3
+            displayName: Biome Lint Scan
+            inputs:
+              targetType: 'inline'
+              script: |
+               cd $(System.DefaultWorkingDirectory)/src
+               biome lint . || true
+               echo "##vso[task.complete result=SucceededWithIssues;]Biome lint completed with warnings"
+  - stage: YAMlLint
+    dependsOn: BiomeLint
+    displayName: YAML Lint
+    jobs:
+      - job: SettingUpYamlLint
+        displayName: Setting Up Yaml Lint
+        steps:
+          - task: Bash@3
+            displayName: Setting Up Yaml Lint
+            inputs:
+              targetType: inline
+              script: |
+               sudo apt install -y \
+               yamllint
+      - job: YAMLLint
+        displayName: Yaml Lint
+        steps:
+          - task: Bash@3
+            displayName: Run Yaml Lint
+            inputs:
+              targetType: inline
+              script: |
+               cd $(System.DefaultWorkingDirectory)
+               yamllint --format standard . || true
+               echo "##vso[task.complete result=SucceededWithIssues;] YAML lint completed (warnings allowed)"
+  - stage: MarkdownLint
+    dependsOn: YAMlLint
+    jobs:
+      - job: SettingUpMarkdownLint
+        displayName: Setting Up Markdown Lint
+        steps:
+          - task: Bash@3
+            displayName: Installing MDLinter
+            inputs:
+              targetType: inline
+              script: |
+                sudo apt install -y \
+                markdownlint
+      - job: MarkdownLint
+        dependsOn: SettingUpMarkdownLint
+        displayName: Run Markdown Lint
+        steps:
+          - task: Bash@3
+            displayName: Run Markdown Lint
+            inputs:
+              targetType: inline
+              script: |
+                cd $(System.DefaultWorkingDirectory)
+                mdl . || true
+                echo "###vso[task.complete result=SucceededWithIssues] Markdown Lint completed (warnings allowed)"
   - stage: NodeAndNPMVersion
-    # dependsOn: MarkdownLint
+    dependsOn: MarkdownLint
     displayName: Node And NPM Version
     jobs:
       - job: CheckNodeVersion
@@ -148,6 +147,7 @@ stages:
                 cd $(System.DefaultWorkingDirectory)
                 npm install --legacy-peer-deps
   - stage: ManualValidation
+    dependsOn: NodeAndNPMVersion
     displayName: Manual Validation
     pool: server
     jobs:
