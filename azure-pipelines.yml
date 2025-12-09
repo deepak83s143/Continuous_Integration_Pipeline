@@ -135,3 +135,14 @@ stages:
               script: |
                 node -v
                 npm -v
+      - job: InstallDependencies
+        dependsOn: CheckNodeVersion
+        displayName: Install Code Dependencies
+        steps:
+          - task: Bash@3
+            displayName: Install Code Dependencies
+            inputs:
+              targetType: inline
+              script: |
+                cd $(System.DefaultWorkingDirectory)
+                npm install
