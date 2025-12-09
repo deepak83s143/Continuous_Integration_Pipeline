@@ -146,7 +146,7 @@ stages:
               targetType: inline
               script: |
                 cd $(System.DefaultWorkingDirectory)
-                npm install
+                npm install --legacy-peer-deps
   - stage: BuildArtifacts
     dependsOn: NodeAndNPMVersion
     displayName: Build Artifacts
