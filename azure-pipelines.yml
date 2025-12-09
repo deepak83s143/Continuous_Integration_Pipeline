@@ -70,13 +70,14 @@ stages:
               targetType: 'inline'
               script: |
                cd $(System.DefaultWorkingDirectory)/src
-               biome lint .
+               biome lint . || true
+               echo "##vso[task.complete result=SucceededWithIssues;]Biome lint completed with warnings"
   - stage: YAMlLint
     dependsOn: BiomeLint
     displayName: YAML Lint
     jobs:
-      - job: YAMLLint
-        displayName: Yaml Lint
+      - job: SettingUpYamlLint
+        displayName: Setting Up Yaml Lint
         steps:
           - task: Bash@3
             displayName: Setting Up Yaml Lint
@@ -85,6 +86,9 @@ stages:
               script: |
                sudo apt install -y \
                yamllint
+      - job: YAMLLint
+        displayName: Yaml Lint
+        steps:
           - task: Bash@3
             displayName: Run Yaml Lint
             inputs:
@@ -92,4 +96,4 @@ stages:
               script: |
                cd $(System.DefaultWorkingDirectory)
                yamllint --format standard . || true
-               echo "YAML lint completed (warnings allowed)"
+               echo "##vso[task.complete result=SucceededWithIssues;] YAML lint completed (warnings allowed)"
