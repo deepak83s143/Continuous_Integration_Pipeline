@@ -160,4 +160,6 @@ stages:
               targetType: inline
               script: |
                 cd $(System.DefaultWorkingDirectory)
+                pwd
+                
                 npm run build
