@@ -155,7 +155,7 @@ stages:
         pool:
           vmImage: ubuntu-latest
         environment:
-          name: dev # Name of environment.
+          name: manualApproval # Name of environment.
         strategy: 
           runOnce:
             deploy:
