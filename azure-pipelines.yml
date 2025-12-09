@@ -153,7 +153,7 @@ stages:
       - job: ManualValidation
         displayName: Manual Validation Before Build
         steps:
-          - task: ManualValidation@1
+          - task: ManualValidation@0
             displayName: Manual Validation
             inputs:
               instructions: 'Please review the build changes and approve/reject.'
