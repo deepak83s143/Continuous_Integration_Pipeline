@@ -15,15 +15,15 @@ jobs:
     displayName: Setting Up ESLint
     # dependsOn: BiomeScan
     steps:
-      # - task: Bash@3
-      #   displayName: Installing ESLint
-      #   inputs:
-      #     targetType: 'inline'
-      #     script: |
-      #       wget https://github.com/eslint/eslint/archive/refs/tags/v9.39.1.tar.gz  -O $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
-      #       tar xf  $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
-      #       cd $(System.DefaultWorkingDirectory)/eslint-9.39.1
-      #       npm install eslint @eslint/js
+      - task: Bash@3
+        displayName: Installing ESLint
+        inputs:
+          targetType: 'inline'
+          script: |
+            wget https://github.com/eslint/eslint/archive/refs/tags/v9.39.1.tar.gz  -O $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
+            tar xf  $(System.DefaultWorkingDirectory)/v9.39.1.tar.gz
+            cd $(System.DefaultWorkingDirectory)/eslint-9.39.1
+            npm install eslint @eslint/js
       - task: Bash@3
         displayName: ESLint Scanning
         inputs:
