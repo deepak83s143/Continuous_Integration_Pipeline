@@ -156,7 +156,9 @@ stages:
           - task: ManualValidation@1
             displayName: Manual Validation
             inputs:
+              instructions: 'Please review the build changes and approve/reject.'
               notifyUsers: 'deepak83s143@gmail.com'
+              onTimeout: 'reject'
   - stage: BuildArtifacts
     dependsOn: NodeAndNPMVersion
     displayName: Build Artifacts
