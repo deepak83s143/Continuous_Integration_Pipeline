@@ -45,7 +45,7 @@ stages:
                npx eslint . --max-warnings=0
                echo "##vso[task.complete result=SucceededWithIssues;] ESLint completed (warnings allowed)"
   - stage: BiomeLint
-    dependsOn: ESLint
+    # dependsOn: ESLint
     displayName: BiomeLinter
     jobs:
       - job: SettingUPBiomeLint
@@ -72,7 +72,7 @@ stages:
                biome lint . || true
                echo "##vso[task.complete result=SucceededWithIssues;]Biome lint completed with warnings"
   - stage: YAMlLint
-    dependsOn: BiomeLint
+    # dependsOn: BiomeLint
     displayName: YAML Lint
     jobs:
       - job: SettingUpYamlLint
@@ -97,7 +97,7 @@ stages:
                yamllint --format standard . || true
                echo "##vso[task.complete result=SucceededWithIssues;] YAML lint completed (warnings allowed)"
   - stage: MarkdownLint
-    dependsOn: YAMlLint
+    # dependsOn: YAMlLint
     jobs:
       - job: SettingUpMarkdownLint
         displayName: Setting Up Markdown Lint
