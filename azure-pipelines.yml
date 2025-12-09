@@ -154,7 +154,8 @@ stages:
         displayName: Manual Validation Before Build
         pool:
           vmImage: ubuntu-latest
-        environment: 'manual-dev'
+        environment:
+          name: dev # Name of environment.
         strategy: 
           runOnce:
             deploy:
