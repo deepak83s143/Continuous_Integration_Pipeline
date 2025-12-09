@@ -150,7 +150,7 @@ stages:
   - stage: ManualValidation
     displayName: Manual Validation
     pool: 
-      vmImage: ubuntu-latest
+      name: server
     jobs:
       - deployment: ManualValidation
         displayName: Manual Validation Before Build
@@ -163,7 +163,7 @@ stages:
                 - script: echo "Ready for build"
 
   - stage: BuildArtifacts
-    dependsOn: NodeAndNPMVersion
+    dependsOn: ManualValidation
     displayName: Build Artifacts
     jobs:
       - job: BuildArtifacts
