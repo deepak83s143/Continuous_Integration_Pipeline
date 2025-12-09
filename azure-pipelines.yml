@@ -152,6 +152,8 @@ stages:
     jobs:
       - deployment: ManualValidation
         displayName: Manual Validation Before Build
+        pool:
+          vmImage: ubuntu-latest
         environment: 'manual-dev'
         strategy: 
           runOnce:
