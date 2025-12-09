@@ -36,7 +36,7 @@ stages:
               targetType: 'inline'
               script: |
                 cd $(System.DefaultWorkingDirectory)
-                npm install eslint @eslint/js  @babel/eslint-parser eslint-plugin-react --no-progress --silent --loglevel=error
+                npm install eslint @eslint/js  @babel/eslint-parser eslint-plugin-react --no-progress --silent
                 npx eslint . --max-warnings=0
                 echo "EsLint Scanning Done"
         
