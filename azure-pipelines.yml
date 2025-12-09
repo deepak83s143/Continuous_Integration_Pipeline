@@ -146,3 +146,18 @@ stages:
               script: |
                 cd $(System.DefaultWorkingDirectory)
                 npm install
+  - stage: BuildArtifacts
+    dependsOn: NodeAndNPMVersion
+    displayName: Build Artifacts
+    jobs:
+      - job: BuildArtifacts
+        displayName: Build Artifacts
+        steps:
+          - task: Bash@3
+            displayName: Build Artifacts
+            inputs:
+              targetType: inline
+              script: |
+                cd $(System.DefaultWorkingDirectory)
+                node run build
+                
