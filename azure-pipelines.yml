@@ -150,15 +150,19 @@ stages:
   - stage: ManualValidation
     displayName: Manual Validation
     jobs:
-      - job: ManualValidation
+      - deployment: ManualValidation
         displayName: Manual Validation Before Build
-        steps:
-          - task: ManualValidation@1
-            displayName: Manual Validation
-            inputs:
-              instructions: 'Please review the build changes and approve/reject.'
-              notifyUsers: 'deepak83s143@gmail.com'
-              onTimeout: 'reject'
+        environment: Review-Approval
+        strategy: 
+          runOnce:
+            deploy:
+              steps:
+                - task: ManualValidation@1
+                  displayName: Manual Validation
+                  inputs:
+                    instructions: 'Please review the build changes and approve/reject.'
+                    notifyUsers: 'deepak83s143@gmail.com'
+                    onTimeout: 'reject'
   - stage: BuildArtifacts
     dependsOn: NodeAndNPMVersion
     displayName: Build Artifacts
