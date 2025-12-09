@@ -149,11 +149,11 @@ stages:
                 npm install --legacy-peer-deps
   - stage: ManualValidation
     displayName: Manual Validation
+    pool: 
+      vmImage: ubuntu-latest
     jobs:
       - deployment: ManualValidation
         displayName: Manual Validation Before Build
-        pool:
-          vmImage: ubuntu-latest
         environment:
           name: manualApproval # Name of environment.
         strategy: 
