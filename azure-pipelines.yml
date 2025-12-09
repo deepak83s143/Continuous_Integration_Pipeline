@@ -149,19 +149,14 @@ stages:
                 npm install --legacy-peer-deps
   - stage: ManualValidation
     displayName: Manual Validation
-    pool: 
-      name: server
+    pool: server
     jobs:
-      - deployment: ManualValidation
+      - job: ManualValidation
         displayName: Manual Validation Before Build
-        environment:
-          name: manualApproval # Name of environment.
-        strategy: 
-          runOnce:
-            deploy:
-              steps:
-                - script: echo "Ready for build"
-
+        steps:
+          - task: ManualValidation@1
+            inputs:
+              notifyUsers: 'deepak83s143@gmail.com'
   - stage: BuildArtifacts
     dependsOn: ManualValidation
     displayName: Build Artifacts
