@@ -147,6 +147,16 @@ stages:
               script: |
                 cd $(System.DefaultWorkingDirectory)
                 npm install --legacy-peer-deps
+  - stage: ManualValidation
+    displayName: Manual Validation
+    jobs:
+      - job: ManualValidation
+        displayName: Manual Validation Before Build
+        steps:
+          - task: ManualValidation@1
+            displayName: Manual Validation
+            inputs:
+              notifyUsers: 'deepak83s143@gmail.com'
   - stage: BuildArtifacts
     dependsOn: NodeAndNPMVersion
     displayName: Build Artifacts
